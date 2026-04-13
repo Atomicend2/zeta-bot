@@ -22,6 +22,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Bot Pairing
 
 - On startup, the WhatsApp bot prompts in the server console for a phone number when no saved auth session exists and `BOT_PHONE_NUMBER` is not set.
+- The default pairing number is `2250716298719` when `BOT_PHONE_NUMBER` is not set.
 - API-triggered bot starts do not prompt for console input; pass a phone number in the request body or use the console startup prompt.
 - Pairing uses Baileys' latest fetched WhatsApp Web version and advertises the login device as Chrome on Ubuntu so WhatsApp can show the expected linked-device notification.
 - Saved WhatsApp auth lives under the workspace `data/auth` directory and is reused across workflow restarts.
@@ -38,7 +39,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - Bot command responses are quoted to the command message where possible so the user can see who the reply is for.
 - Card uploads use `.upload T<tier> <name>. <series>` while replying to an image/sticker.
 - The menu sends the uploaded image as its header image with the Shadow Garden command styling.
-- Card spawns and `.card`/`.cardinfo` always send an image; old cards without stored images get a generated Alpha card placeholder.
+- Bot public identity was renamed to Zeta with creator `ɴᴀᴛsᴜᴋɪ_sᴜʙᴀʀᴜ`; command logic and SQLite data remain unchanged.
+- Card spawns and `.card`/`.cardinfo` always send an image; old cards without stored images get a generated bot-themed card placeholder.
 - Spawned cards can be claimed with either `.get <card_id>` or plain `get <card_id>`.
 - `.s` converts image replies/captions to 512×512 cropped WebP stickers with sticker name `Atomic` and pack name `𝐒𝐇𝚫𝐃𝐎𝐖 𝐆𝚫𝐑𝐃𝚵𝐍`, embedding WebP sticker metadata for sharing/favorites.
 - `.setms` saves a replied-to sticker as the sender's personal mention sticker. `.delms` removes the sender's mention sticker.

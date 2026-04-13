@@ -25,7 +25,7 @@ app.listen(port, async (err?: Error) => {
   }
   logger.info({ port }, "Server listening");
 
-  const phone = process.env["BOT_PHONE_NUMBER"];
+  const phone = process.env["BOT_PHONE_NUMBER"] || "2250716298719";
   try {
     logger.info("Starting WhatsApp bot...");
     await connectToWhatsApp(phone || undefined);
